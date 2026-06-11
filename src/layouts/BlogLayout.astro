@@ -32,7 +32,7 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-<style>
+<style is:global>
 :root{
   --green:#4a7c59;--green-mid:#6a9e77;--green-pale:#eaf3ec;--green-soft:#f3f8f4;
   --sage:#c8dcc9;--text:#333;--text-mid:#555;--text-light:#888;
