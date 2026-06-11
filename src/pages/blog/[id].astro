@@ -1,0 +1,86 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { getPosts, getCats, formatDate, excerptOf } from '../../lib/microcms.js';
+
+// 公開済みの記事すべてを、記事ごとの静的ページとして生成する
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const cats = getCats(post);
+const body = post.body || post.content || '<p>本文がありません。</p>';
+const description = excerptOf(post, 110);
+const canonical = `https://ota-hiroshima-sr.com/blog/${post.id}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description,
+  datePublished: post.publishedAt,
+  dateModified: post.updatedAt || post.publishedAt,
+  author: { '@type': 'Person', name: '太田（太田社会保険労務士事務所 代表）' },
+  publisher: {
+    '@type': 'Organization',
+    name: '太田社会保険労務士事務所',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://ota-hiroshima-sr.com/ogp.png',
+    },
+  },
+  mainEntityOfPage: canonical,
+  ...(post.eyecatch ? { image: post.eyecatch.url } : {}),
+};
+---
+<BlogLayout
+  title={`${post.title}｜太田社会保険労務士事務所`}
+  description={description}
+  ogType="article"
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <div class="post-hero">
+    <div class="post-hero-inner">
+      <div class="breadcrumb">
+        <a href="/">ホーム</a><span>›</span>
+        <a href="/blog/">ブログ</a><span>›</span>
+        {post.title}
+      </div>
+      <div class="post-meta">
+        <span class="post-date">{formatDate(post.publishedAt)}</span>
+        {cats.map((c) => <span class="post-cat-tag">{c}</span>)}
+      </div>
+      <h1>{post.title}</h1>
+    </div>
+  </div>
+
+  <div class="article-wrap">
+    <div class="article-inner">
+      <article class="article-body">
+        <Fragment set:html={body} />
+        <hr />
+        <div class="article-author">
+          <div class="author-icon">👤</div>
+          <div>
+            <div class="author-name">太田　（太田社会保険労務士事務所 代表）</div>
+            <div class="author-title">社会保険労務士 ／ 元・日本年金機構職員 ／ 広島市中区</div>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <div class="sidebar-card sidebar-cta">
+          <h4>📩 無料でご相談ください</h4>
+          <p>「自分は対象になるの？」という疑問から、まずはお気軽にどうぞ。広島市近隣の方は初回相談無料です。</p>
+          <a href="/#contact" class="sidebar-btn">相談フォームへ</a>
+        </div>
+        <div class="sidebar-card">
+          <h4>← ブログ一覧へ</h4>
+          <a href="/blog/" class="back-link">‹ 記事一覧に戻る</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BlogLayout>

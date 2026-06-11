@@ -1,0 +1,86 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { getPosts, getCats, formatDate, excerptOf } from '../../lib/microcms.js';
+
+const posts = await getPosts();
+const cats = [...new Set(posts.flatMap(getCats))].filter(Boolean);
+
+const pageTitle =
+  '文章にはAIは絶対に使わないブログ｜太田社会保険労務士事務所【広島・障害年金】';
+const pageDesc =
+  '社労士が書く、ちょっとまじめで、たまにどうでもいいブログ。障害年金の話から、日々の気づき、広島のこと。役に立つかどうかは保証しません。';
+---
+<BlogLayout title={pageTitle} description={pageDesc}>
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <a href="/">ホーム</a><span>›</span>ブログ
+      </div>
+      <h1>文章にはAIは絶対に使わないブログ</h1>
+      <p>社労士が書く、ちょっとまじめで、たまにどうでもいいブログ。<br />年金のことも、それ以外のことも。</p>
+    </div>
+  </div>
+
+  <section class="blog-section">
+    <div class="blog-inner">
+      {cats.length > 0 && (
+        <div class="category-nav" id="cat-nav">
+          <button class="cat-btn active" data-cat="">すべて</button>
+          {cats.map((cat) => (
+            <button class="cat-btn" data-cat={cat}>{cat}</button>
+          ))}
+        </div>
+      )}
+
+      {posts.length === 0 ? (
+        <div class="empty-msg">
+          記事がまだありません。<br />
+          （microCMS に記事を公開すると、ここに自動で表示されます）
+        </div>
+      ) : (
+        <div class="post-list" id="post-list">
+          {posts.map((post) => {
+            const c = getCats(post);
+            return (
+              <a class="post-card" href={`/blog/${post.id}/`} data-cat={c.join('|')}>
+                <div>
+                  {post.eyecatch && (
+                    <img
+                      src={post.eyecatch.url}
+                      alt={post.title}
+                      style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:.8rem;display:block;"
+                    />
+                  )}
+                  <div class="post-meta">
+                    <span class="post-date">{formatDate(post.publishedAt)}</span>
+                    {c.length > 0 && <span class="post-cat">{c[0]}</span>}
+                  </div>
+                  <div class="post-title">{post.title}</div>
+                  <div class="post-excerpt">{excerptOf(post)}</div>
+                </div>
+                <div class="post-arrow">›</div>
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <script>
+    const nav = document.getElementById('cat-nav');
+    if (nav) {
+      nav.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        nav.querySelectorAll('.cat-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.post-card').forEach((card) => {
+          const cats = (card.dataset.cat || '').split('|');
+          card.style.display = !cat || cats.includes(cat) ? '' : 'none';
+        });
+      });
+    }
+  </script>
+</BlogLayout>

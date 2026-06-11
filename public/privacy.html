@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>個人情報保護方針｜太田社会保険労務士事務所</title>
+<meta name="description" content="太田社会保険労務士事務所の個人情報保護方針です。">
+<link rel="canonical" href="https://ota-hiroshima-sr.com/privacy.html">
+<meta name="robots" content="noindex,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#4a7c59;--green-mid:#6a9e77;--green-pale:#eaf3ec;
+  --green-soft:#f3f8f4;--sage:#c8dcc9;
+  --text:#333;--text-mid:#555;--text-light:#888;
+  --white:#fff;--offwhite:#fafaf8;--border:#ddeadf;--radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);background:var(--white);line-height:1.9;font-weight:300}
+
+header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);padding:0 5%;height:72px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 12px rgba(74,124,89,0.08)}
+.logo{font-family:'Noto Serif JP',serif;color:var(--green);font-size:1.45rem;letter-spacing:.04em;line-height:1.3;text-decoration:none}
+.logo span{font-size:.67rem;font-weight:300;color:var(--text-light);display:block;letter-spacing:.1em}
+nav{display:flex;gap:1.5rem;align-items:center}
+nav a{color:var(--text-mid);text-decoration:none;font-size:.8rem;letter-spacing:.06em;transition:color .2s}
+nav a:hover{color:var(--green)}
+.nav-cta{background:var(--green)!important;color:var(--white)!important;padding:8px 20px;border-radius:20px;font-weight:500!important}
+.nav-cta:hover{background:var(--green-mid)!important}
+
+.page-hero{padding:120px 5% 50px;background:linear-gradient(160deg,#f5faf6 0%,#ffffff 60%,#fdf8f3 100%);border-bottom:1px solid var(--border)}
+.page-hero-inner{max-width:800px;margin:0 auto;animation:fadeUp .7s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.breadcrumb{font-size:.75rem;color:var(--text-light);margin-bottom:1.2rem}
+.breadcrumb a{color:var(--green);text-decoration:none}
+.breadcrumb span{margin:0 .5rem}
+.page-hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:400;color:#1e3528;letter-spacing:.04em}
+
+.content-section{padding:60px 5% 100px;background:var(--offwhite)}
+.content-inner{max-width:800px;margin:0 auto}
+
+.policy-box{background:var(--white);border-radius:var(--radius);padding:2.5rem 3rem;border:1px solid var(--border);box-shadow:0 2px 20px rgba(74,124,89,.07)}
+.policy-updated{font-size:.78rem;color:var(--text-light);margin-bottom:2rem;letter-spacing:.06em}
+
+.policy-intro{font-size:.92rem;color:var(--text-mid);line-height:2.2;margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px dashed var(--border)}
+
+.policy-section{margin-bottom:2.2rem}
+.policy-section:last-child{margin-bottom:0}
+.policy-section h2{font-family:'Noto Serif JP',serif;font-size:1rem;color:#1e3528;font-weight:400;margin-bottom:.9rem;padding-left:.8rem;border-left:3px solid var(--green)}
+.policy-section p{font-size:.88rem;color:var(--text-mid);line-height:2.1;margin-bottom:.8rem}
+.policy-section p:last-child{margin-bottom:0}
+.policy-section ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.policy-section ul li{font-size:.88rem;color:var(--text-mid);line-height:1.9;padding-left:1.2rem;position:relative}
+.policy-section ul li::before{content:'・';position:absolute;left:0;color:var(--green)}
+
+.policy-contact{background:var(--green-soft);border-radius:10px;padding:1.5rem 2rem;margin-top:2.5rem;border:1px solid var(--border)}
+.policy-contact p{font-size:.85rem;color:var(--text-mid);line-height:2}
+.policy-contact strong{color:var(--green)}
+
+footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem 5%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
+.footer-logo{font-family:'Noto Serif JP',serif;color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.6}
+.footer-info{font-size:.75rem;line-height:1.9}
+.footer-copy{font-size:.72rem;width:100%;text-align:center;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.1);margin-top:.5rem}
+.footer-links{font-size:.72rem;width:100%;text-align:center;margin-bottom:.3rem}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem}
+.footer-links a:hover{color:rgba(255,255,255,.8)}
+
+@media(max-width:768px){
+  nav a:not(.nav-cta){display:none}
+  nav .nav-cta{display:none}
+  .hamburger{display:block}
+  .policy-box{padding:1.8rem 1.5rem}
+}
+
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px 4px;color:var(--green);font-size:1.55rem;line-height:1;margin-left:auto}
+.mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;background:#fff;z-index:99;border-bottom:3px solid var(--border);box-shadow:0 6px 24px rgba(74,124,89,.13)}
+.mobile-nav a{display:block;padding:15px 6%;font-size:.96rem;color:var(--text-mid);text-decoration:none;border-bottom:1px solid var(--border);letter-spacing:.04em;transition:background .15s}
+.mobile-nav a:hover,.mobile-nav a.active{color:var(--green);background:#eaf3ec}
+.mobile-nav .m-cta{background:var(--green)!important;color:#fff!important;text-align:center;font-weight:500;margin:12px 6%;border-radius:24px;border-bottom:none!important}
+.mobile-nav.open{display:block}
+.mobile-overlay{display:none;position:fixed;inset:0;z-index:98;background:rgba(0,0,0,.25)}
+.mobile-overlay.open{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">太田社会保険労務士事務所（広島市中区）<span>障害年金専門 ／ 社会保険労務士</span></a>
+  <nav>
+    <a href="index.html#services">業務内容</a>
+    <a href="index.html#faq">よくある質問</a>
+    <a href="index.html#profile">代表者紹介</a>
+    <a href="blog/index.html">ブログ</a>
+    <a href="nenrei.html">年齢早見表</a>
+    <a href="index.html#contact" class="nav-cta">無料相談（初回40分）</a>
+  </nav>
+  <button class="hamburger" id="hamburger-btn" onclick="toggleMobileNav()" aria-label="メニューを開く">☰</button>
+</header>
+
+<div class="mobile-overlay" id="mobile-overlay" onclick="closeMobileNav()"></div>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">🏠 ホームへ戻る</a>
+  <a href="index.html#services" onclick="closeMobileNav()">業務内容</a>
+  <a href="index.html#faq" onclick="closeMobileNav()">よくある質問</a>
+  <a href="index.html#profile" onclick="closeMobileNav()">代表者紹介</a>
+  <a href="blog/index.html" onclick="closeMobileNav()">ブログ</a>
+  <a href="nenrei.html" onclick="closeMobileNav()">年齢早見表</a>
+  <a href="index.html#contact" class="m-cta" onclick="closeMobileNav()">無料相談を申し込む（初回40分）</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">ホーム</a><span>›</span>個人情報保護方針
+    </div>
+    <h1>個人情報保護方針</h1>
+  </div>
+</div>
+
+<section class="content-section">
+  <div class="content-inner">
+    <div class="policy-box">
+      <p class="policy-updated">制定日：2026年4月　／　太田社会保険労務士事務所</p>
+
+      <p class="policy-intro">
+        太田社会保険労務士事務所（以下「当事務所」）は、お客様の個人情報の重要性を認識し、その保護を適切に行うため、以下の方針を定めます。
+      </p>
+
+      <div class="policy-section">
+        <h2>第1条　取得する個人情報の種類</h2>
+        <p>当事務所は、お問い合わせフォームを通じて以下の情報を取得する場合があります。</p>
+        <ul>
+          <li>氏名</li>
+          <li>メールアドレス</li>
+          <li>お住まいのエリア（広島市近隣／それ以外）</li>
+          <li>相談の種別</li>
+          <li>傷病名・障害の種類（任意）</li>
+          <li>現在の年齢・初診日（任意）</li>
+          <li>就労状況・申請経験（任意）</li>
+          <li>お問い合わせ内容</li>
+        </ul>
+        <p>このうち傷病名・障害の種類・就労状況など健康に関する情報は、個人情報保護法上の「要配慮個人情報」に該当します。これらの情報は、お客様ご自身がお問い合わせフォームに入力・送信されることをもって、取得へのご同意をいただいたものとして取り扱います。</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>第2条　利用目的</h2>
+        <p>取得した個人情報は、以下の目的にのみ使用します。</p>
+        <ul>
+          <li>お問い合わせへの返信・回答</li>
+          <li>業務依頼に関する連絡・やり取り</li>
+          <li>当事務所の業務遂行に必要な範囲内での利用</li>
+        </ul>
+        <p>上記以外の目的には使用しません。</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>第3条　第三者への提供</h2>
+        <p>当事務所は、以下の場合を除き、お客様の個人情報を第三者に提供・開示しません。</p>
+        <ul>
+          <li>本人の同意がある場合</li>
+          <li>法令に基づき開示が求められる場合</li>
+          <li>人の生命・身体・財産の保護のために必要であり、本人の同意を得ることが困難な場合</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h2>第4条　外部サービスの利用</h2>
+        <p>当事務所は、フォーム送信の処理に <strong>Web3Forms</strong>（第三者サービス）を利用しています。送信されたデータは同サービスを経由して当事務所のメールアドレスに転送されます。同サービスのプライバシーポリシーについては、Web3Forms の公式サイトをご参照ください。</p>
+        <p>また、当サイトのアクセス解析のために <strong>Google Analytics</strong> を利用している場合があります。同サービスはCookieを使用しますが、個人を特定する情報は収集しません。</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>第5条　保存期間と管理</h2>
+        <p>取得した個人情報は、利用目的の達成に必要な期間のみ保存し、その後は適切に削除します。保存中は不正アクセス・漏えい・滅失・毀損の防止のため、適切な安全管理措置を講じます。</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>第6条　開示・訂正・削除のご請求</h2>
+        <p>お客様は、当事務所が保有するご自身の個人情報について、開示・訂正・削除・利用停止を請求することができます。ご請求はお問い合わせフォームよりご連絡ください。</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>第7条　Cookieの利用</h2>
+        <p>当サイトでは、アクセス解析や利便性向上のためにCookieを使用する場合があります。Cookieの設定はブラウザから変更・無効化することができます。なお、Cookie を無効にした場合も、当サイトの基本機能はご利用いただけます。</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>第8条　方針の改定</h2>
+        <p>本方針は、法令の改正や運用の変更に応じて予告なく改定することがあります。改定後の内容は本ページに掲載した時点から効力を持ちます。</p>
+      </div>
+
+      <div class="policy-contact">
+        <p><strong>個人情報に関するお問い合わせ窓口</strong><br>
+        太田社会保険労務士事務所<br>
+        お問い合わせ：<a href="index.html#contact" style="color:var(--green)">お問い合わせフォーム</a>よりご連絡ください。<br>
+        <span style="font-size:.78rem;color:var(--text-light)">（電話でのご対応は行っておりません）</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">太田社会保険労務士事務所<br><span style="font-size:.75rem;font-family:'Noto Sans JP',sans-serif;font-weight:300">広島市中区 ／ 障害年金専門</span></div>
+  <div class="footer-info">広島市中区・吉島バス通りよりすぐ<br>お問い合わせはフォームよりお願いします<br>社会保険労務士登録番号 第34250008号</div>
+  <div class="footer-links" style="font-size:.72rem;width:100%;text-align:center;margin-bottom:.3rem"><a href="nenrei.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">年齢早見表</a><a href="blog/index.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">ブログ</a></div>
+  <div class="footer-copy">© 2026 太田社会保険労務士事務所　All Rights Reserved.</div>
+</footer>
+
+<script>
+function toggleMobileNav(){const nav=document.getElementById('mobile-nav');const overlay=document.getElementById('mobile-overlay');const btn=document.getElementById('hamburger-btn');const isOpen=nav.classList.contains('open');nav.classList.toggle('open',!isOpen);overlay.classList.toggle('open',!isOpen);btn.textContent=isOpen?'☰':'✕';}
+function closeMobileNav(){document.getElementById('mobile-nav').classList.remove('open');document.getElementById('mobile-overlay').classList.remove('open');document.getElementById('hamburger-btn').textContent='☰';}
+</script>
+</body>
+</html>
