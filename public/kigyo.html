@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企業の方へ（労務・外国人雇用のご相談）｜太田社会保険労務士事務所【広島】</title>
+<meta name="description" content="広島市中区の太田社会保険労務士事務所。労働・社会保険の手続き、就業規則、助成金、育成就労制度の外部監査など、企業の方からのご相談を承ります。">
+<meta property="og:title" content="企業の方へ（労務・外国人雇用のご相談）｜太田社会保険労務士事務所">
+<meta property="og:description" content="労働・社会保険の手続き、就業規則、助成金、育成就労制度の外部監査など、企業の方からのご相談を承ります。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ota-hiroshima-sr.com/kigyo.html">
+<meta property="og:image" content="https://ota-hiroshima-sr.com/ogp.png">
+<link rel="canonical" href="https://ota-hiroshima-sr.com/kigyo.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<!--
+  2026-12-10 新設。トップページ（index.html）を障害年金に絞ったので、
+  それまでトップの「その他の社労士業務」にあった企業向けの業務をこのページに移した。
+  無料相談（初回40分）は障害年金のみなので、このページでは「無料」と書かない。
+-->
+<style>
+:root{
+  --green:#4a7c59;--green-mid:#6a9e77;--green-pale:#eaf3ec;
+  --green-soft:#f3f8f4;--sage:#c8dcc9;--accent:#e07b4a;
+  --text:#333;--text-mid:#555;--text-light:#888;
+  --white:#fff;--offwhite:#fafaf8;--border:#ddeadf;--radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);background:var(--white);line-height:1.9;font-weight:300}
+
+header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);padding:0 max(5%,calc((100% - 1400px)/2));height:72px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 12px rgba(74,124,89,0.08)}
+.logo{font-family:'Noto Serif JP',serif;color:var(--green);font-size:1.45rem;letter-spacing:.04em;line-height:1.3;font-weight:700;text-decoration:none}
+.logo span{font-size:.67rem;font-weight:300;color:var(--text-light);display:block;letter-spacing:.1em}
+nav{display:flex;gap:1.5rem;align-items:center}
+nav a{color:var(--text-mid);text-decoration:none;font-size:.8rem;letter-spacing:.06em;transition:color .2s;white-space:nowrap}
+nav a:hover,nav a.active{color:var(--green)}
+.nav-cta{background:var(--green)!important;color:var(--white)!important;padding:8px 20px;border-radius:20px;font-weight:500!important}
+.nav-cta:hover{background:var(--green-mid)!important}
+
+.page-hero{padding:120px 5% 50px;background:linear-gradient(160deg,#f5faf6 0%,#ffffff 60%,#fdf8f3 100%);border-bottom:1px solid var(--border)}
+.page-hero-inner{max-width:800px;margin:0 auto;animation:fadeUp .7s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.breadcrumb{font-size:.75rem;color:var(--text-light);margin-bottom:1.2rem}
+.breadcrumb a{color:var(--green);text-decoration:none}
+.breadcrumb span{margin:0 .5rem}
+.page-hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:400;color:#1e3528;letter-spacing:.04em}
+.page-hero-sub{font-size:1rem;color:var(--text-mid);margin-top:.6rem}
+
+.content-section{padding:60px 5% 100px;background:var(--offwhite)}
+.content-inner{max-width:800px;margin:0 auto}
+.lead{font-size:1.02rem;color:var(--text-mid);line-height:2.1;margin-bottom:2.8rem}
+
+.block{margin-bottom:3.2rem}
+.block h2{font-family:'Noto Serif JP',serif;font-size:1.25rem;color:#1e3528;font-weight:400;margin-bottom:1.2rem;padding-left:.8rem;border-left:3px solid var(--green);line-height:1.6}
+
+/* 対応している業務 */
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.7rem}
+.service-title{font-family:'Noto Serif JP',serif;font-size:1.15rem;color:#1e3528;font-weight:600;margin-bottom:.8rem}
+.service-list{list-style:none;font-size:.97rem;color:var(--text-mid);display:flex;flex-direction:column;gap:.55rem}
+.service-list li{display:flex;align-items:baseline;gap:8px}
+.service-list li span{color:var(--green)}
+.service-desc{font-size:.9rem;color:var(--text-mid);line-height:1.85;margin-top:1rem}
+.service-desc a{color:var(--green)}
+
+/* ご相談と費用 */
+.note-list{list-style:none;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem 1.7rem;display:flex;flex-direction:column;gap:.6rem}
+.note-list li{font-size:.97rem;color:var(--text-mid);line-height:1.9;padding-left:1.2rem;position:relative}
+.note-list li::before{content:'・';position:absolute;left:0;color:var(--green)}
+
+/* 代表者 */
+.profile-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.7rem 1.9rem}
+.profile-name{font-family:'Noto Serif JP',serif;font-size:1.25rem;color:#1e3528;margin-bottom:.2rem}
+.profile-title{font-size:.78rem;color:var(--green);letter-spacing:.08em;margin-bottom:1rem;line-height:1.8}
+.profile-text{font-size:.97rem;color:var(--text-mid);line-height:2}
+.profile-link{display:inline-block;margin-top:.8rem;font-size:.9rem;color:var(--green);text-decoration:none;border-bottom:1px solid var(--sage)}
+
+/* フォーム */
+.form-box{background:var(--green-soft);border-radius:var(--radius);padding:2rem;border:1px solid var(--border)}
+.form-lead{font-size:.95rem;color:var(--text-mid);line-height:2;margin-bottom:1.3rem}
+.form-inner{background:var(--white);border-radius:10px;padding:1.8rem;border:1px solid var(--border)}
+.form-field{margin-bottom:1.25rem}
+.form-field label{display:block;font-size:.9rem;color:var(--text-mid);margin-bottom:.45rem;font-weight:500;letter-spacing:.04em}
+.form-field label .req{color:var(--accent);margin-left:3px;font-size:.72rem}
+.form-input,.form-textarea{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;font-family:'Noto Sans JP',sans-serif;font-size:.85rem;color:var(--text);background:var(--white);transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+.form-input:focus,.form-textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(74,124,89,.1)}
+.form-input.error,.form-textarea.error{border-color:#d9534f;box-shadow:0 0 0 3px rgba(217,83,79,.1)}
+.form-textarea{resize:vertical;min-height:130px;line-height:1.8}
+.consent-row{display:flex;align-items:flex-start;gap:10px;margin-top:.5rem}
+.consent-row input[type=checkbox]{accent-color:var(--green);margin-top:3px;flex-shrink:0;width:16px;height:16px;cursor:pointer}
+.consent-row label{font-size:.78rem;color:var(--text-mid);line-height:1.7;cursor:pointer;font-weight:300}
+.consent-row label a{color:var(--green)}
+.form-submit{width:100%;margin-top:1.5rem;padding:14px;background:var(--green);color:var(--white);border:none;border-radius:28px;font-size:.92rem;font-weight:500;font-family:'Noto Sans JP',sans-serif;cursor:pointer;letter-spacing:.06em;transition:all .25s;box-shadow:0 4px 20px rgba(74,124,89,.28)}
+.form-submit:hover:not(:disabled){background:var(--green-mid);transform:translateY(-2px)}
+.form-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.form-error-msg{font-size:.75rem;color:#d9534f;margin-top:.3rem;display:none}
+.form-error-msg.visible{display:block}
+.form-result{display:none;text-align:center;padding:2rem 1rem}
+.form-result.visible{display:block}
+.form-result h3{font-family:'Noto Serif JP',serif;font-size:1.05rem;color:#1e3528;margin-bottom:.6rem;font-weight:400}
+.form-result p{font-size:.85rem;color:var(--text-mid);line-height:2}
+.form-result.error-state h3{color:#d9534f}
+.form-retry{margin-top:1rem;background:none;border:1px solid var(--border);padding:8px 20px;border-radius:20px;font-size:.82rem;cursor:pointer;color:var(--text-mid)}
+.spinner{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem 5%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
+.footer-logo{font-family:'Noto Serif JP',serif;color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.6}
+.footer-info{font-size:.75rem;line-height:1.9}
+.footer-copy{font-size:.72rem;width:100%;text-align:center;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.1);margin-top:.5rem}
+.footer-links{font-size:.72rem;width:100%;text-align:center;margin-bottom:.3rem}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem}
+.footer-links a:hover{color:rgba(255,255,255,.8)}
+
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px 4px;color:var(--green);font-size:1.55rem;line-height:1;margin-left:auto}
+.mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;background:#fff;z-index:99;border-bottom:3px solid var(--border);box-shadow:0 6px 24px rgba(74,124,89,.13)}
+.mobile-nav a{display:block;padding:15px 6%;font-size:.96rem;color:var(--text-mid);text-decoration:none;border-bottom:1px solid var(--border);letter-spacing:.04em;transition:background .15s}
+.mobile-nav a:hover,.mobile-nav a.active{color:var(--green);background:#eaf3ec}
+.mobile-nav .m-cta{background:var(--green)!important;color:#fff!important;text-align:center;font-weight:500;margin:12px 6%;border-radius:24px;border-bottom:none!important}
+.mobile-nav.open{display:block}
+.mobile-overlay{display:none;position:fixed;inset:0;z-index:98;background:rgba(0,0,0,.25)}
+.mobile-overlay.open{display:block}
+
+/* メニューが7つあるので、PC の幅が足りないときは詰める → さらに狭いときはメニューボタンに切り替える（index.html と同じ） */
+@media(max-width:1440px){
+  nav{gap:1.1rem}
+  nav a{letter-spacing:.03em}
+  .nav-cta{padding:8px 16px}
+}
+@media(max-width:1330px){
+  header nav a:not(.nav-cta){display:none}
+  header nav{margin-left:auto}
+  .hamburger{display:block;margin-left:.8rem}
+}
+@media(max-width:768px){
+  header nav a:not(.nav-cta){display:none}
+  header nav .nav-cta{display:none}
+  .hamburger{display:block}
+  .logo{font-size:1.05rem}
+  .page-hero{padding:100px 5% 34px}
+  .content-section{padding:44px 5% 80px}
+  .services-grid{grid-template-columns:1fr}
+  .service-card,.note-list,.profile-card{padding:1.3rem 1.3rem}
+  .form-box{padding:1.2rem}
+  .form-inner{padding:1.3rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">太田社会保険労務士事務所（広島市中区）<span>障害年金専門 ／ 社会保険労務士</span></a>
+  <nav>
+    <a href="index.html#fees">費用について</a>
+    <a href="index.html#flow">ご依頼の流れ</a>
+    <a href="index.html#profile">代表者紹介</a>
+    <a href="blog/index.html">ブログ</a>
+    <a href="nenrei.html">年齢早見表</a>
+    <a href="kigyo.html" class="active">企業の方へ</a>
+    <a href="#contact" class="nav-cta">お問い合わせ</a>
+  </nav>
+  <button class="hamburger" id="hamburger-btn" onclick="toggleMobileNav()" aria-label="メニューを開く">☰</button>
+</header>
+
+<div class="mobile-overlay" id="mobile-overlay" onclick="closeMobileNav()"></div>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">ホームへ戻る</a>
+  <a href="index.html#fees" onclick="closeMobileNav()">費用について</a>
+  <a href="index.html#flow" onclick="closeMobileNav()">ご依頼の流れ</a>
+  <a href="index.html#profile" onclick="closeMobileNav()">代表者紹介</a>
+  <a href="blog/index.html" onclick="closeMobileNav()">ブログ</a>
+  <a href="nenrei.html" onclick="closeMobileNav()">年齢早見表</a>
+  <a href="kigyo.html" class="active" onclick="closeMobileNav()">企業の方へ</a>
+  <a href="#contact" class="m-cta" onclick="closeMobileNav()">お問い合わせ（企業の方）</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">ホーム</a><span>›</span>企業の方へ
+    </div>
+    <h1>企業の方へ</h1>
+    <p class="page-hero-sub">労務・人事、外国人雇用のご相談</p>
+  </div>
+</div>
+
+<section class="content-section">
+  <div class="content-inner">
+
+    <p class="lead">当事務所は障害年金の申請サポートを中心にしていますが、企業の方からの次のご相談にも、社会保険労務士が対応しています。</p>
+
+    <div class="block">
+      <h2>対応している業務</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-title">労務・人事</div>
+          <ul class="service-list">
+            <li><span>›</span> 労働・社会保険の各種手続き</li>
+            <li><span>›</span> 給与計算・勤怠管理の相談</li>
+            <li><span>›</span> 就業規則の作成・見直し</li>
+            <li><span>›</span> 助成金の申請サポート</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-title">外国人雇用・育成就労</div>
+          <ul class="service-list">
+            <li><span>›</span> 育成就労制度の外部監査</li>
+            <li><span>›</span> 外国人雇用に関する労務相談</li>
+            <li><span>›</span> 受け入れ企業向けコンサルティング</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>ご相談と費用</h2>
+      <ul class="note-list">
+        <li>企業の方からのご相談は、内容を伺ったうえで料金をご案内します。ご依頼いただくかどうかは、そのあとでお決めください。</li>
+        <li>初回40分の無料相談は、障害年金のご相談に限っています。</li>
+        <li>上記以外のご相談もお気軽にどうぞ。対応できるかどうかも含めてご返答します。</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>代表者</h2>
+      <div class="profile-card">
+        <div class="profile-name">社会保険労務士　太田</div>
+        <div class="profile-title">太田社会保険労務士事務所 代表　｜　広島市中区<br>社会保険労務士登録番号：第34250008号</div>
+        <p class="profile-text">社会保険庁・日本年金機構で年金手続きの審査などの行政実務に携わったのち、一般企業にて総務・外国人技能実習生の受入れ等のコンサルティング業務に従事しました。</p>
+        <a href="index.html#profile" class="profile-link">経歴を見る（代表者紹介）</a>
+      </div>
+    </div>
+
+    <div class="block" id="contact" style="margin-bottom:0;scroll-margin-top:90px">
+      <h2>お問い合わせ</h2>
+      <div class="form-box">
+        <p class="form-lead">ご相談の内容は、社会保険労務士の守秘義務に基づき、秘密を守ります。通常3営業日以内にご返信いたします。</p>
+
+        <div id="form-container">
+          <div class="form-inner">
+            <form id="contact-form" novalidate>
+              <!-- Web3Forms 設定（access_key はトップページと同じ。公開前提の値なので変更・削除しない） -->
+              <input type="hidden" name="access_key" value="60aa4828-0080-4fa0-b581-0ab77ece601d">
+              <input type="hidden" name="subject" value="【太田社会保険労務士事務所】企業の方からのお問い合わせ">
+              <input type="hidden" name="from_name" value="太田社会保険労務士事務所 お問い合わせフォーム（企業の方）">
+              <input type="hidden" name="inquiry_type" value="企業の方からのご相談">
+              <input type="hidden" name="redirect" value="false">
+              <!-- ハニーポット（スパムボット対策） -->
+              <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+              <div class="form-field">
+                <label for="company">会社名<span class="req">*</span></label>
+                <input type="text" id="company" name="company" class="form-input" placeholder="例：株式会社〇〇（個人事業の方は屋号）" autocomplete="organization">
+                <div class="form-error-msg" id="err-company">会社名を入力してください</div>
+              </div>
+
+              <div class="form-field">
+                <label for="name">ご担当者のお名前<span class="req">*</span></label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="例：山田 太郎" autocomplete="name">
+                <div class="form-error-msg" id="err-name">お名前を入力してください</div>
+              </div>
+
+              <div class="form-field">
+                <label for="email">メールアドレス<span class="req">*</span></label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="例：taro@example.com" autocomplete="email">
+                <div class="form-error-msg" id="err-email">正しいメールアドレスを入力してください</div>
+              </div>
+
+              <div class="form-field">
+                <label for="message">ご相談の内容<span class="req">*</span></label>
+                <textarea id="message" name="message" class="form-textarea" placeholder="ご相談の内容、従業員数、ご希望の時期など、わかる範囲でご記入ください。"></textarea>
+                <div class="form-error-msg" id="err-message">ご相談の内容を入力してください</div>
+              </div>
+
+              <div class="form-field">
+                <div class="consent-row">
+                  <input type="checkbox" id="consent" name="consent">
+                  <label for="consent">ご入力いただいた情報は、ご相談への返信および業務連絡のみに使用します。送信にあたり外部フォームサービス（Web3Forms）を経由すること、および<a href="privacy.html">個人情報保護方針</a>に同意の上、送信してください。第三者への提供は行いません。</label>
+                </div>
+                <div class="form-error-msg" id="err-consent">個人情報の取り扱いへの同意が必要です</div>
+              </div>
+
+              <button type="submit" class="form-submit" id="submit-btn">送信する</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="form-result" id="form-success">
+          <h3>送信が完了しました</h3>
+          <p>お問い合わせありがとうございます。<br>通常3営業日以内にご返信いたします。<br><span style="font-size:.75rem;color:var(--text-light)">※ 迷惑メールフォルダもご確認ください</span></p>
+        </div>
+
+        <div class="form-result error-state" id="form-error">
+          <h3>送信に失敗しました</h3>
+          <p>申し訳ございません。時間をおいて再度お試しください。<br><button type="button" class="form-retry" onclick="resetForm()">もう一度試す</button></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">太田社会保険労務士事務所<br><span style="font-size:.75rem;font-family:'Noto Sans JP',sans-serif;font-weight:300">広島市中区 ／ 障害年金専門</span></div>
+  <div class="footer-info">広島市中区・吉島バス通りよりすぐ<br>お問い合わせはフォームよりお願いします<br>社会保険労務士登録番号 第34250008号</div>
+  <div class="footer-links"><a href="privacy.html">個人情報保護方針</a><a href="nenrei.html">年齢早見表</a><a href="blog/index.html">ブログ</a></div>
+  <div class="footer-copy">© 2026 太田社会保険労務士事務所　All Rights Reserved.</div>
+</footer>
+
+<script>
+function toggleMobileNav(){const nav=document.getElementById('mobile-nav');const overlay=document.getElementById('mobile-overlay');const btn=document.getElementById('hamburger-btn');const isOpen=nav.classList.contains('open');nav.classList.toggle('open',!isOpen);overlay.classList.toggle('open',!isOpen);btn.textContent=isOpen?'☰':'✕';}
+function closeMobileNav(){document.getElementById('mobile-nav').classList.remove('open');document.getElementById('mobile-overlay').classList.remove('open');document.getElementById('hamburger-btn').textContent='☰';}
+
+/* 入力チェック */
+const checks = [
+  { id: 'company', check: v => v.trim().length > 0 },
+  { id: 'name',    check: v => v.trim().length > 0 },
+  { id: 'email',   check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+  { id: 'message', check: v => v.trim().length > 0 },
+];
+function validateForm() {
+  let valid = true;
+  checks.forEach(({ id, check }) => {
+    const el = document.getElementById(id);
+    const ok = check(el.value);
+    el.classList.toggle('error', !ok);
+    document.getElementById('err-' + id).classList.toggle('visible', !ok);
+    if (!ok) valid = false;
+  });
+  const consentOk = document.getElementById('consent').checked;
+  document.getElementById('err-consent').classList.toggle('visible', !consentOk);
+  if (!consentOk) valid = false;
+  return valid;
+}
+checks.forEach(({ id }) => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => {
+    el.classList.remove('error');
+    document.getElementById('err-' + id).classList.remove('visible');
+  });
+});
+document.getElementById('consent').addEventListener('change', () => {
+  document.getElementById('err-consent').classList.remove('visible');
+});
+
+/* 送信（Web3Forms） */
+document.getElementById('contact-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!validateForm()) return;
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>送信中…';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(this) });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message || 'error');
+    document.getElementById('form-container').style.display = 'none';
+    document.getElementById('form-success').classList.add('visible');
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = '送信する';
+    document.getElementById('form-container').style.display = 'none';
+    document.getElementById('form-error').classList.add('visible');
+  }
+});
+function resetForm() {
+  document.getElementById('form-container').style.display = '';
+  document.getElementById('form-error').classList.remove('visible');
+}
+</script>
+</body>
+</html>

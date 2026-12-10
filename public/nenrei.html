@@ -45,7 +45,7 @@ header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0
 .logo{font-family:'Noto Serif JP',serif;color:var(--green);font-size:1.45rem;letter-spacing:.04em;line-height:1.3;font-weight:700;text-decoration:none}
 .logo span{font-size:.67rem;font-weight:300;color:var(--text-light);display:block;letter-spacing:.1em}
 nav{display:flex;gap:1.5rem;align-items:center}
-nav a{color:var(--text-mid);text-decoration:none;font-size:.8rem;letter-spacing:.06em;transition:color .2s}
+nav a{color:var(--text-mid);text-decoration:none;font-size:.8rem;letter-spacing:.06em;transition:color .2s;white-space:nowrap}
 nav a:hover{color:var(--green)}
 .nav-cta{background:var(--green)!important;color:var(--white)!important;padding:8px 20px;border-radius:20px;font-weight:500!important}
 .nav-cta:hover{background:var(--green-mid)!important}
@@ -173,13 +173,24 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem 5%;display:
 .footer-info{font-size:.75rem;line-height:1.9}
 .footer-copy{font-size:.72rem;width:100%;text-align:center;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.1);margin-top:.5rem}
 
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px 4px;color:var(--green);font-size:1.55rem;line-height:1;margin-left:auto}
+/* メニューが7つあるので、PC の幅が足りないときは詰める → さらに狭いときはメニューボタンに切り替える（index.html と同じ） */
+@media(max-width:1440px){
+  nav{gap:1.1rem}
+  nav a{letter-spacing:.03em}
+  .nav-cta{padding:8px 16px}
+}
+@media(max-width:1330px){
+  header nav a:not(.nav-cta){display:none}
+  header nav{margin-left:auto}
+  .hamburger{display:block;margin-left:.8rem}
+}
 @media(max-width:768px){
   header nav a:not(.nav-cta){display:none}
   header nav .nav-cta{display:none}
   .page-hero{padding:80px 5% 30px}
   .hamburger{display:block}
 }
-.hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px 4px;color:var(--green);font-size:1.55rem;line-height:1;margin-left:auto}
 .mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;background:#fff;z-index:99;border-bottom:3px solid var(--border);box-shadow:0 6px 24px rgba(74,124,89,.13);animation:fadeDown .2s ease both}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 .mobile-nav a{display:block;padding:15px 6%;font-size:.96rem;color:var(--text-mid);text-decoration:none;border-bottom:1px solid var(--border);letter-spacing:.04em;transition:background .15s}
@@ -196,12 +207,12 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem 5%;display:
 <header>
   <a href="index.html" class="logo">太田社会保険労務士事務所（広島市中区）<span>障害年金専門 ／ 社会保険労務士</span></a>
   <nav>
-    <a href="index.html">ホーム</a>
-    <a href="index.html#services">業務内容</a>
-    <a href="index.html#faq">よくある質問</a>
+    <a href="index.html#fees">費用について</a>
+    <a href="index.html#flow">ご依頼の流れ</a>
     <a href="index.html#profile">代表者紹介</a>
     <a href="blog/index.html">ブログ</a>
     <a href="nenrei.html" class="active">年齢早見表</a>
+    <a href="kigyo.html">企業の方へ</a>
     <a href="index.html#contact" class="nav-cta">無料相談（初回40分）</a>
   </nav>
   <button class="hamburger" id="hamburger-btn" onclick="toggleMobileNav()" aria-label="メニューを開く">☰</button>
@@ -209,13 +220,14 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem 5%;display:
 
 <div class="mobile-overlay" id="mobile-overlay" onclick="closeMobileNav()"></div>
 <nav class="mobile-nav" id="mobile-nav">
-  <a href="index.html" onclick="closeMobileNav()">🏠 ホームへ戻る</a>
-  <a href="index.html#services" onclick="closeMobileNav()">業務内容</a>
-  <a href="index.html#faq" onclick="closeMobileNav()">よくある質問</a>
-  <a href="index.html#profile" onclick="closeMobileNav()">代表者紹介</a>
+  <a href="index.html" onclick="closeMobileNav()">ホームへ戻る</a>
   <a href="index.html#free-consult" onclick="closeMobileNav()">無料相談について</a>
+  <a href="index.html#fees" onclick="closeMobileNav()">費用について</a>
+  <a href="index.html#flow" onclick="closeMobileNav()">ご依頼の流れ</a>
+  <a href="index.html#profile" onclick="closeMobileNav()">代表者紹介</a>
   <a href="blog/index.html" onclick="closeMobileNav()">ブログ</a>
   <a href="nenrei.html" class="active" onclick="closeMobileNav()">年齢早見表</a>
+  <a href="kigyo.html" onclick="closeMobileNav()">企業の方へ</a>
   <a href="index.html#contact" class="m-cta" onclick="closeMobileNav()">無料相談を申し込む（初回40分）</a>
 </nav>
 
@@ -332,8 +344,8 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem 5%;display:
 
     <!-- 相談CTA -->
     <div class="tool-cta">
-      <p>「自分は障害年金を受け取れるの？」<br>初診日の確認から申請サポートまで、まずはお気軽にご相談ください。<br>広島市近隣の方は初回相談無料です。</p>
-      <a href="index.html#contact">無料相談を申し込む</a>
+      <p>「自分は障害年金を受け取れるの？」<br>初診日の確認から申請サポートまで、まずはお気軽にご相談ください。<br>障害年金の初回相談は40分まで無料です。</p>
+      <a href="index.html#contact">無料相談を申し込む（初回40分）</a>
     </div>
 
   </div>
@@ -343,7 +355,7 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem 5%;display:
 <footer>
   <div class="footer-logo">太田社会保険労務士事務所<br><span style="font-size:.75rem;font-family:'Noto Sans JP',sans-serif;font-weight:300">広島市中区 ／ 障害年金専門</span></div>
   <div class="footer-info">広島市中区・吉島バス通りよりすぐ<br>お問い合わせはフォームよりお願いします<br>社会保険労務士登録番号 第34250008号</div>
-  <div class="footer-links" style="font-size:.72rem;width:100%;text-align:center;margin-bottom:.3rem"><a href="privacy.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">個人情報保護方針</a></div>
+  <div class="footer-links" style="font-size:.72rem;width:100%;text-align:center;margin-bottom:.3rem"><a href="privacy.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">個人情報保護方針</a><a href="kigyo.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">企業の方へ</a></div>
   <div class="footer-copy">© 2026 太田社会保険労務士事務所　All Rights Reserved.</div>
 </footer>
 
