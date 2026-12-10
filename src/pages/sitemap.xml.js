@@ -4,7 +4,7 @@ const SITE = 'https://ota-hiroshima-sr.com';
 
 export async function GET() {
   const posts = await getPosts();
-  const staticPaths = ['/', '/nenrei.html', '/blog/'];
+  const staticPaths = ['/', '/kigyo.html', '/nenrei.html', '/privacy.html', '/blog/'];
   const urls = [
     ...staticPaths.map((p) => ({ loc: SITE + p })),
     ...posts.map((post) => ({
