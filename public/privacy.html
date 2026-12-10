@@ -21,11 +21,12 @@
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans JP',sans-serif;color:var(--text);background:var(--white);line-height:1.9;font-weight:300}
 
-header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);padding:0 5%;height:72px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 12px rgba(74,124,89,0.08)}
-.logo{font-family:'Noto Serif JP',serif;color:var(--green);font-size:1.45rem;letter-spacing:.04em;line-height:1.3;text-decoration:none}
-.logo span{font-size:.67rem;font-weight:300;color:var(--text-light);display:block;letter-spacing:.1em}
+header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);padding:0 max(5%,calc((100% - 1400px)/2));height:72px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 12px rgba(74,124,89,0.08)}
+.logo{font-family:'Noto Serif JP',serif;color:var(--green);font-size:1.45rem;letter-spacing:.04em;line-height:1.3;font-weight:700;text-decoration:none}
+.logo span{font-size:.78rem;font-weight:300;color:var(--text-light);display:block;letter-spacing:.12em;margin-top:2px}
+.logo .logo-area{display:inline;white-space:nowrap;font:inherit;color:inherit;letter-spacing:inherit;margin:0}
 nav{display:flex;gap:1.5rem;align-items:center}
-nav a{color:var(--text-mid);text-decoration:none;font-size:.8rem;letter-spacing:.06em;transition:color .2s;white-space:nowrap}
+nav a{color:var(--text-mid);text-decoration:none;font-size:.88rem;letter-spacing:.06em;transition:color .2s;white-space:nowrap}
 nav a:hover{color:var(--green)}
 .nav-cta{background:var(--green)!important;color:var(--white)!important;padding:8px 20px;border-radius:20px;font-weight:500!important}
 .nav-cta:hover{background:var(--green-mid)!important}
@@ -68,22 +69,46 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem 5%;display:
 .footer-links a:hover{color:rgba(255,255,255,.8)}
 
 .hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px 4px;color:var(--green);font-size:1.55rem;line-height:1;margin-left:auto}
-/* メニューが7つあるので、PC の幅が足りないときは詰める → さらに狭いときはメニューボタンに切り替える（index.html と同じ） */
-@media(max-width:1440px){
-  nav{gap:1.1rem}
-  nav a{letter-spacing:.03em}
-  .nav-cta{padding:8px 16px}
+/* メニューは7つ。画面の幅に合わせて、ロゴ・字・間隔を段階的に小さくして1行に収める（全ページ共通）。
+   1088px 以下（タブレットや、ノートPCを大きめの表示倍率で使うとき）は「無料相談」ボタンとメニューボタン（☰）だけにする。
+   幅は em で指定（1em＝16px）。ブラウザの文字サイズを大きくしている人でも、はみ出す前に切り替わる */
+@media(max-width:90em){
+  header nav{gap:1.1rem}
+  header nav a{font-size:.84rem;letter-spacing:.03em}
+  header .nav-cta{padding:8px 16px}
 }
-@media(max-width:1330px){
+@media(min-width:68.0625em) and (max-width:83em){
+  header .logo{font-size:1.3rem}
+  header nav{gap:1rem}
+  header nav a{font-size:.82rem;letter-spacing:.02em}
+  header .nav-cta{padding:8px 14px}
+}
+@media(min-width:68.0625em) and (max-width:77em){
+  header .logo{font-size:1.2rem}
+  header nav{gap:.9rem}
+  header nav a{font-size:.8rem}
+  header .nav-cta{padding:7px 13px}
+}
+@media(min-width:68.0625em) and (max-width:73em){
+  header .logo{font-size:1.1rem}
+  header nav{gap:.75rem}
+  header nav a{font-size:.78rem;letter-spacing:0}
+  header .nav-cta{padding:7px 12px}
+}
+@media(max-width:68em){
   header nav a:not(.nav-cta){display:none}
   header nav{margin-left:auto}
-  .hamburger{display:block;margin-left:.8rem}
+  header .hamburger{display:block;margin-left:.8rem}
+}
+@media(min-width:48.0625em) and (max-width:68em){
+  header .logo{font-size:1.3rem}
 }
 @media(max-width:768px){
-  nav a:not(.nav-cta){display:none}
-  nav .nav-cta{display:none}
+  header nav a:not(.nav-cta){display:none}
+  header nav .nav-cta{display:none}
   .hamburger{display:block}
   .policy-box{padding:1.8rem 1.5rem}
+  .logo{font-size:1.05rem}
 }
 .mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;background:#fff;z-index:99;border-bottom:3px solid var(--border);box-shadow:0 6px 24px rgba(74,124,89,.13)}
 .mobile-nav a{display:block;padding:15px 6%;font-size:.96rem;color:var(--text-mid);text-decoration:none;border-bottom:1px solid var(--border);letter-spacing:.04em;transition:background .15s}
@@ -97,7 +122,7 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem 5%;display:
 <body>
 
 <header>
-  <a href="index.html" class="logo">太田社会保険労務士事務所（広島市中区）<span>障害年金専門 ／ 社会保険労務士</span></a>
+  <a href="index.html" class="logo">太田社会保険労務士事務所<span class="logo-area">（広島市中区）</span><span>障害年金専門 ／ 社会保険労務士</span></a>
   <nav>
     <a href="index.html#fees">費用について</a>
     <a href="index.html#flow">ご依頼の流れ</a>

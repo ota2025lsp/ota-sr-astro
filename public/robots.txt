@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ota-hiroshima-sr.com/sitemap-index.xml
+Sitemap: https://ota-hiroshima-sr.com/sitemap.xml

@@ -44,11 +44,20 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans JP',sans-serif;color:var(--text);background:var(--white);line-height:1.9;font-weight:300}
+/* 改行の見た目：文の最後の行に「す。」などの1〜2文字だけが残らないようにする。見出しは言葉の切れ目で改行する（対応しているブラウザだけ。ほかは今までどおり） */
+p,li,dd,.fee-pill-sub{text-wrap:pretty}
+h1,h2,h3,h4,.fee-pill-label{word-break:auto-phrase;text-wrap:balance}
+.fee-pill-sub,.fee-note,.fee-example-title,.hero-lead,#free-consult{word-break:auto-phrase}
+.hero-lead{text-wrap:balance}
+/* 一番上のバッジ：スマホでは字の間隔を少し詰めて1行に収める（それでも入らない細い画面では、言葉の切れ目で2行に分ける） */
+.hero-badge{word-break:auto-phrase;text-wrap:balance}
+@media(max-width:768px){.hero-badges .hero-badge{letter-spacing:.05em}}
 
 /* HEADER */
 header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);padding:0 max(5%,calc((100% - 1400px)/2));height:72px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 12px rgba(74,124,89,0.08)}
 .logo{font-family:'Noto Serif JP',serif;color:var(--green);font-size:1.45rem;letter-spacing:.04em;line-height:1.3;font-weight:700;text-decoration:none;cursor:pointer}
 .logo span{font-size:.78rem;font-weight:300;color:var(--text-light);display:block;letter-spacing:.12em;margin-top:2px}
+.logo .logo-area{display:inline;white-space:nowrap;font:inherit;color:inherit;letter-spacing:inherit;margin:0}
 nav{display:flex;gap:1.5rem;align-items:center}
 nav a{color:var(--text-mid);text-decoration:none;font-size:.88rem;letter-spacing:.06em;transition:color .2s;white-space:nowrap}
 nav a:hover{color:var(--green)}
@@ -236,15 +245,15 @@ section{padding:80px max(5%,calc((100% - 1400px)/2))}
 .fees-section{background:var(--white)}
 .fees-inner{max-width:760px;margin:0 auto}
 .fee-lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
-.fee-pill{background:var(--green-soft);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.5rem}
-.fee-pill-label{font-size:.92rem;color:var(--text-mid);letter-spacing:.04em}
+/* 枠の中の3段（見出し・金額・説明）を親の行にそろえる → 左右の金額の高さが同じになる */
+.fee-pill{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:.25rem;align-content:start;background:var(--green-soft);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem 1.5rem 1.2rem}
+.fee-pill-label{font-size:.92rem;color:var(--text-mid);letter-spacing:.04em;line-height:1.7}
 .fee-pill-value{font-family:'Noto Serif JP',serif;font-size:1.7rem;color:var(--green);line-height:1.5}
 .fee-pill-value small{font-size:.6em;color:var(--text-mid);margin:0 .15em}
-.fee-pill-sub{font-size:.85rem;color:var(--text-light);line-height:1.8;margin-top:.2rem}
-.fee-lead-note{font-size:.97rem;color:var(--text-mid);margin-top:.8rem;line-height:1.9}
+.fee-pill-sub{font-size:.85rem;color:var(--text-mid);line-height:1.8;padding-top:.55rem;border-top:1px solid var(--border)}
 .fee-h3{font-family:'Noto Serif JP',serif;font-size:1.12rem;font-weight:500;color:#1e3528;margin:2.2rem 0 .6rem}
 .fee-rules{list-style:none;border-top:1px solid var(--border)}
-.fee-rules li{display:grid;grid-template-columns:15em 1fr;gap:.1rem 1.2rem;padding:.85rem 0;border-bottom:1px solid var(--border);font-size:.97rem;color:var(--text-mid);line-height:1.8}
+.fee-rules li{display:grid;grid-template-columns:16em 1fr;gap:.1rem 1.2rem;padding:.85rem 0;border-bottom:1px solid var(--border);font-size:.97rem;color:var(--text-mid);line-height:1.8}
 .fee-rules li strong{color:#1e3528;font-weight:500}
 .fee-note{font-size:.9rem;color:var(--text-light);margin-top:.6rem;line-height:1.9}
 .fee-example{background:var(--green-soft);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem 1.6rem;margin-top:1.8rem}
@@ -324,16 +333,39 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem max(5%,calc
   background:rgba(0,0,0,.25);
 }
 .mobile-overlay.open{display:block}
-/* メニューが7つあるので、PC の幅が足りないときは詰める → さらに狭いときはメニューボタンに切り替える */
-@media(max-width:1440px){
-  nav{gap:1.1rem}
-  nav a{font-size:.84rem;letter-spacing:.03em}
-  .nav-cta{padding:8px 16px}
+/* メニューは7つ。画面の幅に合わせて、ロゴ・字・間隔を段階的に小さくして1行に収める（全ページ共通）。
+   1088px 以下（タブレットや、ノートPCを大きめの表示倍率で使うとき）は「無料相談」ボタンとメニューボタン（☰）だけにする。
+   幅は em で指定（1em＝16px）。ブラウザの文字サイズを大きくしている人でも、はみ出す前に切り替わる */
+@media(max-width:90em){
+  header nav{gap:1.1rem}
+  header nav a{font-size:.84rem;letter-spacing:.03em}
+  header .nav-cta{padding:8px 16px}
 }
-@media(max-width:1330px){
+@media(min-width:68.0625em) and (max-width:83em){
+  header .logo{font-size:1.3rem}
+  header nav{gap:1rem}
+  header nav a{font-size:.82rem;letter-spacing:.02em}
+  header .nav-cta{padding:8px 14px}
+}
+@media(min-width:68.0625em) and (max-width:77em){
+  header .logo{font-size:1.2rem}
+  header nav{gap:.9rem}
+  header nav a{font-size:.8rem}
+  header .nav-cta{padding:7px 13px}
+}
+@media(min-width:68.0625em) and (max-width:73em){
+  header .logo{font-size:1.1rem}
+  header nav{gap:.75rem}
+  header nav a{font-size:.78rem;letter-spacing:0}
+  header .nav-cta{padding:7px 12px}
+}
+@media(max-width:68em){
   header nav a:not(.nav-cta){display:none}
   header nav{margin-left:auto}
-  .hamburger{display:block;margin-left:.8rem}
+  header .hamburger{display:block;margin-left:.8rem}
+}
+@media(min-width:48.0625em) and (max-width:68em){
+  header .logo{font-size:1.3rem}
 }
 @media(max-width:768px){
   .hamburger{display:block}
@@ -344,7 +376,7 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem max(5%,calc
 
 <!-- HEADER -->
 <header>
-  <a href="/" class="logo">太田社会保険労務士事務所（広島市中区）<span>障害年金専門 ／ 社会保険労務士</span></a>
+  <a href="/" class="logo">太田社会保険労務士事務所<span class="logo-area">（広島市中区）</span><span>障害年金専門 ／ 社会保険労務士</span></a>
   <nav>
     <a href="#fees">費用について</a>
     <a href="#flow">ご依頼の流れ</a>
@@ -381,11 +413,11 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem max(5%,calc
       </div>
       <h1>障害年金の申請、<br><em>広島で頼れる</em><span class="nowrap"><em>専門家</em>が</span><br>そばにいます。</h1>
       <p class="hero-lead">
-        社会保険庁・日本年金機構で年金手続きの審査などの行政実務に携わってきた社会保険労務士が、複雑な手続きをひとつひとつ丁寧にサポートします。<br>
+        社会保険庁・日本年金機構で年金手続きの審査などの行政実務に携わってきた社会保険労務士が、複雑な手続きを<span class="nowrap">ひとつひとつ</span>丁寧にサポートします。<br>
         まずはお気軽にご相談ください。
       </p>
       <div class="hero-cta">
-        <a href="#contact" class="btn-primary">無料相談を申し込む（初回40分）</a>
+        <a href="#contact" class="btn-primary">無料相談を申し込む<span class="nowrap">（初回40分）</span></a>
         <a href="#fees" class="btn-outline">費用を見る</a>
       </div>
     </div>
@@ -559,11 +591,19 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem max(5%,calc
   <div class="divider"></div>
   <div class="fees-inner">
 
+    <!-- 2つの枠は「見出し・金額・説明」の3段。金額の段が左右でそろうように、枠の中の行を親の grid にそろえている（subgrid） -->
     <div class="fee-lead">
-      <div class="fee-pill"><div class="fee-pill-label">着手金・受給できなかった場合の報酬</div><div class="fee-pill-value">0円</div></div>
-      <div class="fee-pill"><div class="fee-pill-label">成果報酬（受給が決まってからのお支払い・税込）</div><div class="fee-pill-value"><small>年金の</small>1か月分<small>から</small></div><div class="fee-pill-sub">さかのぼって受け取る年金がある場合は、初回振込額の10%と比べて高い方</div></div>
+      <div class="fee-pill">
+        <div class="fee-pill-label">着手金・受給できなかった場合の報酬</div>
+        <div class="fee-pill-value">0円</div>
+        <div class="fee-pill-sub">不支給の場合も、途中でおやめになる場合も、当事務所への費用はかかりません。</div>
+      </div>
+      <div class="fee-pill">
+        <div class="fee-pill-label">成果報酬（税込）</div>
+        <div class="fee-pill-value"><small>年金の</small>1か月分<small>から</small></div>
+        <div class="fee-pill-sub">受給が決まってからのお支払いです。<span class="nowrap">さかのぼって</span>受け取る年金がある場合は、初回振込額の10%と比べて高い方になります。</div>
+      </div>
     </div>
-    <p class="fee-lead-note">不支給の場合も、途中でおやめになる場合も、当事務所への費用はかかりません。</p>
 
     <h3 class="fee-h3">成果報酬の内訳（税込）</h3>
     <ul class="fee-rules">
@@ -623,7 +663,7 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem max(5%,calc
   <div class="profile-inner">
     <div class="profile-card">
       <div class="profile-name">社会保険労務士　太田</div>
-      <div class="profile-title">太田社会保険労務士事務所 代表　｜　広島市中区<br>社会保険労務士登録番号：第34250008号</div>
+      <div class="profile-title">太田社会保険労務士事務所 代表　｜　<span class="nowrap">広島市中区</span><br>社会保険労務士登録番号：<span class="nowrap">第34250008号</span></div>
       <p class="profile-message">
         障害年金は、手続きが複雑な分野です。わかりやすくご説明しながら、申請完了までしっかり伴走することを大切にしています。どうぞお気軽にご相談ください。
       </p>
@@ -840,7 +880,7 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem max(5%,calc
               <div class="consent-row">
                 <input type="checkbox" id="consent" name="consent">
                 <label for="consent">
-                  ご入力いただいた個人情報（傷病名・障害の状況など健康に関する情報を含む場合があります）は、ご相談への返信および業務連絡のみに使用します。送信にあたり外部フォームサービス（Web3Forms）を経由すること、および上記の取り扱いに同意の上、送信してください。第三者への提供は行いません。
+                  ご入力いただいた個人情報（傷病名・障害の状況など健康に関する情報を含む場合があります）は、ご相談への返信および業務連絡のみに使用します。送信にあたり外部フォームサービス（Web3Forms）を経由すること、および上記の取り扱いと<a href="privacy.html" target="_blank" rel="noopener" style="color:var(--green)">個人情報保護方針</a>に同意の上、送信してください。第三者への提供は行いません。
                 </label>
               </div>
               <div class="form-error-msg" id="err-consent">個人情報の取り扱いへの同意が必要です</div>
@@ -885,7 +925,7 @@ footer{background:#1e3528;color:rgba(255,255,255,.45);padding:2.5rem max(5%,calc
 <footer>
   <div class="footer-logo">太田社会保険労務士事務所<br><span style="font-size:.75rem;font-family:'Noto Sans JP',sans-serif;font-weight:300">広島市中区 ／ 障害年金専門</span></div>
   <div class="footer-info">広島市中区・吉島バス通りよりすぐ<br>お問い合わせはフォームよりお願いします<br>社会保険労務士登録番号 第34250008号</div>
-  <div style="font-size:.72rem;width:100%;text-align:center;margin-bottom:.3rem"><a href="privacy.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">個人情報保護方針</a><a href="kigyo.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">企業の方へ</a></div>
+  <div style="font-size:.72rem;width:100%;text-align:center;margin-bottom:.3rem"><a href="privacy.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">個人情報保護方針</a><a href="nenrei.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">年齢早見表</a><a href="blog/index.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">ブログ</a><a href="kigyo.html" style="color:rgba(255,255,255,.5);text-decoration:none;margin:0 .8rem">企業の方へ</a></div>
   <div class="footer-copy">© 2026 太田社会保険労務士事務所　All Rights Reserved.</div>
 </footer>
 
